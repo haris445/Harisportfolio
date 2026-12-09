@@ -19,7 +19,7 @@
 @media (max-width:1100px){.facts>div{padding-left:20px;padding-right:16px}.facts>div:first-child{padding-left:0}}
 @media (max-width:820px){
   .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .facts>div{padding:24px 0 24px 20px}
+  .facts>div{padding:24px 16px 24px 20px} /* right padding keeps text off the divider */
   .facts>div:nth-child(odd){padding-left:0;border-left:0}
   .facts>div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.15)}
 }
