@@ -5,6 +5,11 @@ import "./BridgeGame.css";
 const SNAP_DISTANCE = 130;
 const unplaced = () => SKILLS.map(() => -1);
 
+/** Every possible order of the pills (used to reserve enough room for any shuffle). */
+const permutations = (a) =>
+  a.length <= 1 ? [a] : a.flatMap((x, k) => permutations([...a.slice(0, k), ...a.slice(k + 1)]).map((p) => [x, ...p]));
+const ALL_ORDERS = permutations(SKILLS.map((_, i) => i));
+
 /** A random order of pill indexes that differs from `prev`. */
 function shuffledOrder(prev) {
   const next = [...prev];
@@ -51,13 +56,13 @@ export default function BridgeGame() {
    * Home spots are worked out for the full set every time, so the pills still loose
    * don't jump around as others get placed.
    */
-  const layout = useCallback((so) => {
+  const layout = useCallback((so, order = orderRef.current) => {
     const stage = stageRef.current, hint = hintRef.current;
     const W = stage.clientWidth, narrow = W < 700;
     const gap = narrow ? 20 : 44;
     let x = 20, y = hint.offsetTop + hint.offsetHeight + (narrow ? 24 : 40);
     const home = [], rows = [[]];
-    orderRef.current.forEach((i, n) => {
+    order.forEach((i, n) => {
       const w = stkEls.current[i].offsetWidth;
       if (x + w > W - 20 && x > 20) {
         x = 20;
@@ -78,11 +83,18 @@ export default function BridgeGame() {
     return SKILLS.map((_, i) => (so[i] >= 0 ? slotPosition(i, so[i]) : { x: home[i].x, y: home[i].y }));
   }, []);
 
-  /** Stage height that fits every pill loose above the slots (depends only on the width). */
+  /**
+   * Stage height that fits every pill loose above the slots, whatever order a shuffle picks.
+   * Some orders wrap into an extra row on narrow screens, so take the tallest of all orders
+   * (5 pills = 120 orders, cheap) and the stage never changes height on "Shuffle again".
+   */
   const fitHeight = useCallback(() => {
     const stage = stageRef.current, slots = slotsRef.current;
-    const loose = layout(unplaced());
-    const pillsBottom = Math.max(...loose.map((p, i) => p.y + stkEls.current[i].offsetHeight));
+    let pillsBottom = 0;
+    for (const order of ALL_ORDERS) {
+      const loose = layout(unplaced(), order);
+      pillsBottom = Math.max(pillsBottom, ...loose.map((p, i) => p.y + stkEls.current[i].offsetHeight));
+    }
     const slotsArea = stage.clientHeight - slots.offsetTop; // slot grid + its bottom gap
     setMinHeight(Math.ceil(pillsBottom + 28 + slotsArea));
   }, [layout]);
@@ -123,7 +135,7 @@ export default function BridgeGame() {
     orderRef.current = shuffledOrder(orderRef.current);
     const so = unplaced();
     setSlotOf(so);
-    setPos(layout(so));
+    setPos(layout(so)); // room for every order is already reserved (see fitHeight)
   };
 
   /* pointer dragging */
