@@ -3,10 +3,10 @@ import "./Stickers.css";
 
 /* Each sticker pops up while one of its sections is in the middle of the screen. */
 const STICKERS = [
-  { key: "about", secs: ["about"], img: "/images/haris.webp", title: "It's me", text: "Hi! Get to know me a little" },
-  { key: "magic", secs: ["bridge", "services", "work", "project"], img: "/images/sticker-magic.webp", title: "Magic", text: "Slow down a bit, the good stuff is here" },
-  { key: "seriously", secs: ["journey"], img: "/images/sticker-seriously.webp", title: "Seriously?", text: "You're scrolling so fast! This took me 3 years" },
-  { key: "hey", secs: ["contact"], img: "/images/sticker-hey.webp", title: "Hey!!!", text: "Leaving already? Come say hi" },
+  { key: "about", secs: ["about"], img: "images/haris.webp", title: "It's me", text: "Hi! Get to know me a little" },
+  { key: "magic", secs: ["bridge", "services", "work", "project"], img: "images/sticker-magic.webp", title: "Magic", text: "Slow down a bit, the good stuff is here" },
+  { key: "seriously", secs: ["journey"], img: "images/sticker-seriously.webp", title: "Seriously?", text: "You're scrolling so fast! This took me 3 years" },
+  { key: "hey", secs: ["contact"], img: "images/sticker-hey.webp", title: "Hey!!!", text: "Leaving already? Come say hi" },
 ];
 const SECTION_IDS = ["about", "services", "bridge", "work", "project", "journey", "contact"];
 const BOTTOM_ZONE = 240; // px from the end of the page where stickers step aside
@@ -135,7 +135,7 @@ function AvailCard() {
       onClick={() => !onForm && setHeading(true)}
     >
         <span className="avail-pic" aria-hidden="true">
-          <span className="avail-face"><img src="/images/haris-avatar.png" alt="" /></span>
+          <span className="avail-face"><img src="images/haris-avatar.png" alt="" /></span>
           <i className="adot" />
         </span>
         <span className="avail-txt" aria-hidden="true">

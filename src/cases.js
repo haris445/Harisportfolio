@@ -1,12 +1,12 @@
 /* Case study pages, keyed by the project's slug in data.js.
    Each chapter is one visual with a short note above it. */
 
-const N = "/images/nexcore/";
-const F = "/images/finaquick/";
-const T = "/images/taalimx/";
-const A = "/images/arabia-cars/";
-const M = "/images/marcvista/";
-const NFT = "/images/king-unlimited/";
+const N = "images/nexcore/";
+const F = "images/finaquick/";
+const T = "images/taalimx/";
+const A = "images/arabia-cars/";
+const M = "images/marcvista/";
+const NFT = "images/king-unlimited/";
 
 export const CASES = {
   nexcore: {

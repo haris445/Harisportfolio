@@ -10,7 +10,7 @@ export default function About() {
           <h2 className="rv ab-h">Hey, I'm Haris. Nice to meet you!</h2>
           <div className="me rv">
             <div className="card">
-              <img src="/images/haris.webp" alt="Haris at his laptop, deep in thought" />
+              <img src="images/haris.webp" alt="Haris at his laptop, deep in thought" />
             </div>
             <span className="tag">// me, thinking too hard</span>
           </div>

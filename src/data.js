@@ -18,7 +18,7 @@ export const EMAILJS = {
 
 /* A project with a slug opens its own case study page (content lives in cases.js).
    Without a slug it opens the case-study sheet. Leave a field "" to hide it.
-   Put images in /public/images and reference them as "/images/your-file.webp". */
+   Put images in /public/images and reference them as "images/your-file.webp". */
 export const PROJECTS = [
   {
     slug: "nexcore",
@@ -30,7 +30,7 @@ export const PROJECTS = [
     problem: "",
     approach: "",
     outcome: "",
-    thumb: "/images/nexcore/thumb.webp",
+    thumb: "images/nexcore/thumb.webp",
     images: [],
   },
   {
@@ -43,7 +43,7 @@ export const PROJECTS = [
     problem: "",
     approach: "",
     outcome: "",
-    thumb: "/images/marcvista/thumb.webp",
+    thumb: "images/marcvista/thumb.webp",
     images: [],
   },
   {
@@ -56,7 +56,7 @@ export const PROJECTS = [
     problem: "",
     approach: "",
     outcome: "",
-    thumb: "/images/king-unlimited/thumb.webp",
+    thumb: "images/king-unlimited/thumb.webp",
     images: [],
   },
   {
@@ -69,7 +69,7 @@ export const PROJECTS = [
     problem: "",
     approach: "",
     outcome: "",
-    thumb: "/images/finaquick/thumb.webp",
+    thumb: "images/finaquick/thumb.webp",
     images: [],
   },
   {
@@ -82,7 +82,7 @@ export const PROJECTS = [
     problem: "",
     approach: "",
     outcome: "",
-    thumb: "/images/arabia-cars/thumb.webp",
+    thumb: "images/arabia-cars/thumb.webp",
     images: [],
   },
   {
@@ -95,7 +95,7 @@ export const PROJECTS = [
     problem: "",
     approach: "",
     outcome: "",
-    thumb: "/images/taalimx/thumb.webp",
+    thumb: "images/taalimx/thumb.webp",
     images: [],
   },
 ];

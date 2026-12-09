@@ -27,7 +27,7 @@ export default function AboutPage() {
             </div>
             <div className="me me-sticker rv">
               <div className="card">
-                <img src="/images/haris-about.png" alt="Haris, smiling a little, as a sticker with sparkles around him" width="1000" height="962" />
+                <img src="images/haris-about.png" alt="Haris, smiling a little, as a sticker with sparkles around him" width="1000" height="962" />
               </div>
               <span className="tag">// yep, still me</span>
             </div>
