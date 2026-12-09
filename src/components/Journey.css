@@ -1,0 +1,12 @@
+.journey-lead{margin:-28px 0 56px;max-width:56ch;font-size:19px}
+.steps{list-style:none;margin:0;padding:0 0 0 36px;position:relative}
+.steps::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:3px;background:var(--black);transform-origin:top;transform:scaleY(var(--p,0))}
+.steps li{position:relative;padding:0 0 60px}
+.steps li:last-child{padding-bottom:0}
+.steps li::before{content:"";position:absolute;left:-36px;top:8px;width:19px;height:19px;border-radius:50%;background:var(--white);border:3px solid var(--blue);transition:background .4s}
+.steps li.in::before{background:var(--blue)}
+.steps small{font-weight:500;text-transform:uppercase;letter-spacing:.12em;color:var(--blue)}
+.steps h3{font-size:clamp(26px,4vw,52px);margin:8px 0 10px}
+.steps h3 a{text-decoration:none}.steps h3 a:hover{color:var(--blue)}
+.steps p{margin:0;max-width:52ch}
+.steps .where{display:block;margin:-2px 0 10px;font:600 14px "JetBrains Mono",monospace;opacity:.6}

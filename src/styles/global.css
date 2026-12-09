@@ -1,0 +1,36 @@
+/* VOICE: confident, playful, a little cheeky.
+   IDEA: a designer's sticker-covered sketchbook: chunky print type, hard-shadow buttons, things you can drag.
+   COLOUR and TYPE: black / white / violet-blue #6967FB; Bricolage Grotesque, DM Sans, JetBrains Mono. */
+:root{--black:#000;--blue:#6967FB;--white:#fff;--muted:#c9d3d8;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--black);color:var(--white);font:400 17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+body.locked{overflow:hidden}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;text-transform:uppercase;line-height:.92;letter-spacing:-.03em;margin:0;text-wrap:balance}
+h2{font-size:clamp(38px,6.5vw,100px);max-width:16ch;margin-bottom:56px}
+a{color:inherit}:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(28px,env(safe-area-inset-left))}
+section{padding:110px 0}
+/* Section labels: a little tilted sticker tag, same family as the "// me, thinking too hard" tag.
+   rotate (not transform) so it doesn't fight the .rv reveal animation. */
+.label{display:flex;align-items:center;gap:8px;width:fit-content;margin:0 0 28px;padding:9px 16px 9px 14px;border-radius:10px;background:var(--blue);color:var(--black);box-shadow:4px 4px 0 var(--white);font:700 14px/1 "JetBrains Mono",monospace;letter-spacing:0;rotate:-2deg}
+.label::before{content:"//";opacity:.55}
+.light-sec .label,.sheet .label{background:var(--black);color:var(--white);box-shadow:4px 4px 0 var(--blue)}
+.blue-sec .label{background:var(--black);color:var(--white);box-shadow:4px 4px 0 var(--white)}
+.light-sec{background:var(--white);color:var(--black)}
+.blue-sec{background:var(--blue);color:var(--black)}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s var(--ease)}.rv.in{opacity:1;transform:none}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:15px 30px;border-radius:99px;background:var(--white);color:var(--black);border:2px solid var(--black);box-shadow:4px 4px 0 var(--black);font:800 15px/1 "Bricolage Grotesque",sans-serif;letter-spacing:.02em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--black)}
+.btn.inv{background:var(--black);color:var(--white);border-color:var(--white);box-shadow:4px 4px 0 var(--white)}
+.btn.inv:hover{box-shadow:2px 2px 0 var(--white)}
+.skip{position:fixed;left:12px;top:-60px;z-index:100;background:var(--blue);color:var(--black);padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none}.skip:focus{top:12px}
+.warp span{display:inline-block;transition:transform .3s var(--ease);will-change:transform}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(105,103,251,.7)}100%{box-shadow:0 0 0 9px rgba(105,103,251,0)}}
+@media (max-width:600px){
+  section{padding:72px 0}
+  h2{margin-bottom:36px}
+  .wrap{padding:0 max(20px,env(safe-area-inset-left))}
+  .btn{padding:14px 22px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.ln span,.sub,.facts{opacity:1!important;transform:none!important}}

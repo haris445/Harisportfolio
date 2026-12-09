@@ -1,0 +1,6 @@
+node_modules
+dist
+.DS_Store
+
+# old reference screenshot, not used by the site
+src/image.png

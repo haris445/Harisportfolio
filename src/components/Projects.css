@@ -1,0 +1,8 @@
+.projects-page{padding-top:140px}
+.projects-back{display:inline-block;margin-bottom:28px;font:600 14px "JetBrains Mono",monospace;color:var(--muted);text-decoration:none;transition:color .25s}
+.projects-back:hover,.projects-back:focus-visible{color:var(--blue)}
+.projects-lead{max-width:46ch;margin:-28px 0 48px;color:var(--muted)}
+@media (max-width:600px){
+  .projects-page{padding-top:96px}
+  .projects-lead{margin-bottom:28px}
+}

@@ -1,0 +1,24 @@
+nav{position:sticky;top:0;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 28px;padding-top:calc(12px + env(safe-area-inset-top,0px));transition:transform .45s var(--ease)}
+/* The blurred background lives on a pseudo-element: a backdrop-filter on <nav> itself would trap
+   the fixed full-screen mobile menu inside the bar. */
+nav::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(0,0,0,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(255,255,255,.08);opacity:0;transition:opacity .4s}
+nav.scrolled::before{opacity:1}
+nav.open{z-index:50} /* above the floating stickers */
+nav.hide{transform:translateY(-110%)}
+.logo{font:800 22px "Bricolage Grotesque",sans-serif;text-decoration:none;display:inline-block}
+nav .links{display:flex;gap:26px}
+nav .links a{text-decoration:none;font-weight:500}nav .links a:hover,nav .links a.on{color:var(--blue)}
+nav .btn{min-height:44px;padding:11px 22px}
+.menu-btn{display:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--white);background:none;color:var(--white);cursor:pointer;place-items:center}
+.menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:18px;height:2px;background:currentColor;position:relative;transition:transform .3s}
+.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0}.menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+nav.open .menu-btn span{background:transparent}nav.open .menu-btn span::before{transform:translateY(6px) rotate(45deg)}nav.open .menu-btn span::after{transform:translateY(-6px) rotate(-45deg)}
+@media (max-width:820px){
+  nav{padding-left:20px;padding-right:20px}
+  .menu-btn{display:grid}nav>.btn{display:none}
+  nav .links{position:fixed;inset:0;top:0;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px;padding:calc(90px + env(safe-area-inset-top,0px)) 28px calc(40px + env(safe-area-inset-bottom,0px));background:var(--black);overflow-y:auto;visibility:hidden;opacity:0;transform:translateY(-20px);transition:opacity .35s,transform .45s var(--ease),visibility 0s .45s;z-index:-1}
+  nav.open .links{visibility:visible;opacity:1;transform:none;transition:opacity .35s,transform .45s var(--ease)}
+  nav .links a{font:800 clamp(40px,12vw,64px)/1.05 "Bricolage Grotesque",sans-serif;text-transform:uppercase}
+  nav .links .btn{font-size:15px;margin-top:24px}
+}
+@media (min-width:821px){nav .links .btn{display:none}}

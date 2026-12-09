@@ -1,0 +1,36 @@
+#stickers{position:fixed;right:24px;bottom:24px;z-index:40;width:186px;height:0;pointer-events:none}
+.sticker{pointer-events:auto;position:absolute;right:0;bottom:0;width:100%;background:#fff;color:#000;border-radius:18px;padding:14px 16px 16px;box-shadow:0 14px 28px rgba(0,0,0,.45);font-family:"JetBrains Mono",ui-monospace,monospace;rotate:var(--r,0deg);scale:calc(1 - var(--d,0) * .035);translate:0 160%;opacity:0;visibility:hidden;z-index:calc(10 - var(--d,0));transition:translate .65s cubic-bezier(.34,1.25,.64,1),scale .45s,rotate .45s,opacity .3s,visibility 0s .65s}
+.sticker.on{translate:0 calc(var(--d,0) * -13px);opacity:1;visibility:visible;transition:translate .65s cubic-bezier(.34,1.25,.64,1),scale .45s,rotate .45s,opacity .3s,visibility 0s}
+.sticker:nth-child(odd){--r:-2deg}.sticker:nth-child(even){--r:2deg}
+.sticker img{display:block;width:84px;height:84px;object-fit:contain;margin:0 0 4px -4px}
+.sticker h4{margin:0 0 5px;padding-right:22px;font:700 18px/1.1 "JetBrains Mono",monospace;letter-spacing:-.02em}
+.sticker p{margin:0;font:400 13px/1.45 "JetBrains Mono",monospace;color:rgba(0,0,0,.6)}
+.sticker .x{position:absolute;top:4px;right:4px;width:36px;height:36px;background:none;border:0;font:400 20px/1 "JetBrains Mono",monospace;color:#000;cursor:pointer}
+.sticker .x:hover{color:var(--blue)}
+/* "Haris is online" card: same white card, radius, shadow, tilt and spring as the stickers on the right */
+.avail{position:fixed;left:24px;bottom:24px;z-index:40;display:flex;align-items:center;gap:12px;padding:10px 18px 10px 10px;background:#fff;color:#000;border-radius:18px;box-shadow:0 14px 28px rgba(0,0,0,.45);font-family:"JetBrains Mono",ui-monospace,monospace;text-decoration:none;white-space:nowrap;rotate:-2deg;transition:rotate .4s var(--ease),translate .4s var(--ease),box-shadow .4s var(--ease),transform .65s cubic-bezier(.34,1.25,.64,1),opacity .3s,visibility 0s;animation:avail-in .8s 1.2s cubic-bezier(.34,1.25,.64,1) backwards}
+.avail.away{transform:translateY(170%);opacity:0;visibility:hidden;pointer-events:none;transition:transform .5s var(--ease),opacity .3s,visibility 0s .5s}
+@keyframes avail-in{from{transform:translateY(160%);opacity:0}}
+.avail:hover,.avail:focus-visible{rotate:0deg;translate:0 -4px;box-shadow:0 20px 36px rgba(0,0,0,.5)}
+.avail-pic{position:relative;flex:none;width:46px;height:46px}
+.avail-face{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--blue);box-shadow:inset 0 0 0 2px #000}
+.avail-face img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.adot{position:absolute;right:-1px;bottom:-1px;width:13px;height:13px;border-radius:50%;background:var(--blue);border:2.5px solid #fff;animation:pulse 1.6s infinite}
+.avail-txt{display:grid;gap:3px}
+.avail-txt b{font:700 15px/1.1 "JetBrains Mono",monospace;letter-spacing:-.02em}
+.avail-txt small{font:400 12px/1.2 "JetBrains Mono",monospace;color:rgba(0,0,0,.55)}
+/* opens with a 0fr → 1fr grid column, so it grows to exactly the text width (no dead time at either end) */
+.avail-go{display:grid;grid-template-columns:0fr;opacity:0;margin-left:-12px;padding:8px 0;border-radius:99px;background:#000;color:#fff;font:700 12px/1 "JetBrains Mono",monospace;transition:grid-template-columns .4s var(--ease),opacity .25s,margin-left .4s var(--ease),padding .4s var(--ease)}
+.avail-go>span{min-width:0;overflow:hidden}
+.avail:hover .avail-go,.avail:focus-visible .avail-go{grid-template-columns:1fr;opacity:1;margin-left:0;padding:8px 12px}
+@media (max-width:820px){
+  #stickers{right:12px;bottom:12px;width:148px}
+  .sticker{padding:10px 12px 12px;border-radius:16px}
+  .sticker img{width:52px;height:52px;margin-bottom:2px}
+  .sticker h4{font-size:15px}
+  .sticker p{font-size:11.5px;line-height:1.4}
+  .sticker .x{width:32px;height:32px;font-size:18px}
+  .avail{left:12px;bottom:12px;padding:6px;border-radius:16px}
+  .avail-pic{width:40px;height:40px}
+  .avail-txt,.avail-go{display:none}
+}

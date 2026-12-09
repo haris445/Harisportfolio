@@ -1,0 +1,6 @@
+.marq{background:var(--blue);color:var(--black);overflow:hidden;border-block:2px solid var(--black);padding:18px 0}
+.marq-track{display:flex;width:max-content;animation:marq 32s linear infinite}
+.marq:hover .marq-track{animation-play-state:paused}
+.marq span{font:800 clamp(22px,3vw,34px)/1 "Bricolage Grotesque",sans-serif;text-transform:uppercase;white-space:nowrap;padding:0 22px;display:flex;align-items:center;gap:44px}
+.marq span::after{content:"✦";font-size:.7em}
+@keyframes marq{to{transform:translateX(-50%)}}
