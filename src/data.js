@@ -98,6 +98,19 @@ export const PROJECTS = [
     thumb: "images/taalimx/thumb.webp",
     images: [],
   },
+  {
+    slug: "skybar",
+    title: "Skybar",
+    cat: "Desktop app that gives Windows a notch",
+    role: "Creator",
+    year: "2026",
+    lede: "A desktop app that gives Windows a notch for the small things people do all day.",
+    problem: "",
+    approach: "",
+    outcome: "",
+    thumb: "images/skybar/thumb.webp",
+    images: [],
+  },
 ];
 
 export const SKILLS = ["Product Thinking", "Interaction", "AI Design", "Product Design", "Brand"];

@@ -37,6 +37,9 @@ export default function CaseStudy({ slug }) {
               <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
             ))}
           </dl>
+          {c.link && (
+            <a className="btn case-live rv" href={c.link.href} target="_blank" rel="noopener">{c.link.label}</a>
+          )}
         </div>
       </section>
 

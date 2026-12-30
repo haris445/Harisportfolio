@@ -4,6 +4,7 @@
 .case-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:0;padding-top:28px;border-top:2px solid var(--white)}
 .case-meta dt{font:600 13px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--blue);margin-bottom:8px}
 .case-meta dd{margin:0;font:800 clamp(18px,1.6vw,22px)/1.15 "Bricolage Grotesque",sans-serif;text-transform:uppercase}
+.case-live{margin-top:36px} /* optional "try it" link under the meta, for live products */
 
 .case-shot{margin:0;border-radius:28px;overflow:hidden;border:2px solid var(--white);background:#f4f5f6}
 .case-shot img{display:block;width:100%;height:auto}

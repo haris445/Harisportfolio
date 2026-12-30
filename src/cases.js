@@ -7,6 +7,7 @@ const T = "images/taalimx/";
 const A = "images/arabia-cars/";
 const M = "images/marcvista/";
 const NFT = "images/king-unlimited/";
+const S = "images/skybar/";
 
 export const CASES = {
   nexcore: {
@@ -164,6 +165,35 @@ export const CASES = {
       { title: "Live bidding", note: "Bids you can read at a glance. The price and countdown sit right up top, a summary band shows the starting bid, latest bid and number of bidders, and you can filter by All, Latest or Oldest.", src: NFT + "04-live-bidding.webp", w: 2400, h: 1800, alt: "Live bidding screens with the current price, a countdown timer, a bid summary band and a list of bids with All, Latest and Oldest filters" },
       { title: "Nine screens", note: "Nine screens, one flow. Seen all together, every screen shares the same backdrop, cards and buttons, so moving between them feels natural.", src: NFT + "05-nine-screens.webp", w: 2400, h: 1800, alt: "All nine screens of the King Unlimited app laid out together" },
       { title: "UI details", note: "Space dark, frosted glass. A black to teal backdrop, see through controls, and an indigo gradient saved for the main action.", src: NFT + "06-ui-details.webp", w: 2400, h: 1800, alt: "UI details: the dark teal backdrop, frosted controls, the indigo gradient button and other components" },
+    ],
+  },
+
+  skybar: {
+    title: "Skybar",
+    subtitle:
+      "Skybar is a desktop app I made that gives Windows a notch. One quiet place at the top of the screen for the small things people do all day.",
+    meta: [
+      ["Role", "Creator"],
+      ["Type", "Desktop app"],
+      ["Platform", "Windows 10 and 11"],
+      ["Timeline", "Oct to Dec 2026"],
+    ],
+    link: { href: "https://getskybar.netlify.app", label: "Try Skybar ↗" },
+    cover: { src: S + "00-cover.webp", w: 1440, h: 753, alt: "Skybar cover: Giving Windows a notch. A smiling laptop with a notch at the top of its screen, with little drawn characters for music, messages, calendar, files and Wi-Fi flying up to it" },
+    story: [
+      ["The problem", "Joining Wi-Fi, changing the volume, starting a timer. Each one takes seconds, but on Windows every one of them lives in its own window or menu, away from what you were doing."],
+      ["What I did", "I gave Windows a notch. It rests as a thin strip, speaks up for a couple of seconds when something happens, and opens a full panel when you point at it. Each panel answers one question, in plain words."],
+      ["Where it landed", "Skybar is out now as version 0.9.1, free for Windows 10 and 11. It's tiny, barely touches memory or the processor, and keeps everything on your laptop."],
+    ],
+    chapters: [
+      { title: "Before and after", note: "Small jobs, scattered everywhere. Nine little jobs used to mean nine different windows and menus. Now they all sit behind one notch.", src: S + "01-small-jobs.webp", w: 1440, h: 759, alt: "Before: nine separate tiles for music, calendar, Wi-Fi, messages, files, timer, weather, volume and system. After: the same nine behind one notch at the top of the screen" },
+      { title: "Three levels of attention", note: "There when you point at it, gone when you don't. Resting shows weather and music in a strip you can forget about, Speaking drops a message down for about two seconds, and Open shows the full panel. It always picks the smallest one that does the job.", src: S + "02-attention.webp", w: 1440, h: 1250, alt: "The three states of the notch: Resting with weather and music, Speaking with a message dropping down, and Open with the full timer panel" },
+      { title: "One question per panel", note: "No settings maze. Can I get online? Why is it slow? Where do I put this? Did that work? Each panel answers its question first and keeps the words simple.", src: S + "03-panels.webp", w: 1440, h: 1507, alt: "Four panels: Wi-Fi networks, system usage for processor, memory, graphics and storage, a tray for dropping files, and quick replies for volume and charging" },
+      { title: "Keyboard first", note: "Leave the mouse alone. Hold Alt for half a second and the notch opens, the arrow keys move around, Enter picks and Esc puts it away. In full screen games it steps aside completely.", src: S + "04-keyboard.webp", w: 1440, h: 468, alt: "The Alt key and the four arrow keys, used to open and move around the notch" },
+      { title: "Yours to shape", note: "Three shapes, four looks. Pick Notch, Soft or Island, park it at the top, left or right or let it float, then dress it in Skybar blue, Black, Glass or Light.", src: S + "05-shapes.webp", w: 1440, h: 717, alt: "The three notch shapes, Notch, Soft and Island, and the four looks, Skybar, Black, Glass and Light" },
+      { title: "A sky, not a settings page", note: "Every tool is a small hand drawn character flying up to the top of the screen, so a system utility feels friendly. Five colours from Night to Coral, Fraunces for headlines and Figtree for everything you read in a hurry.", src: S + "06-look.webp", w: 1440, h: 909, alt: "The drawn characters for music, messages, calendar, files and Wi-Fi, the five colour swatches, and the two typefaces, Fraunces and Figtree" },
+      { title: "Light and private", note: "Something running all day should cost almost nothing. The whole app is 2.5 MB and uses about 45 MB of memory and under 1% of the processor while closed. There's no account, and nothing leaves your laptop.", src: S + "07-light-private.webp", w: 1440, h: 958, alt: "Numbers: 2.5 MB for the whole app, 45 MB of memory and under 1% of the processor while closed, and a Private by nature card" },
+      { title: "What I learned", note: "Staying quiet is a feature. Deciding when the notch should disappear mattered as much as deciding what it shows.", src: S + "08-look-up.webp", w: 1440, h: 470, alt: "Look up, it's all there. Skybar is out as version 0.9.1, free for Windows 10 and 11, with a note on what I learned" },
     ],
   },
 };
